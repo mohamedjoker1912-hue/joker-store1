@@ -36,7 +36,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(14, 14, 20, 0.92);
+      background: rgba(14, 14, 20, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 14px 20px;
@@ -264,11 +264,11 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       justify-content: center;
       align-items: center;
-      z-index: 60;
+      z-index: 9999;
       padding: 16px;
     }
 
@@ -486,8 +486,8 @@
       <span class="brand-badge">JOKER STORE</span>
     </div>
     <div class="header-actions">
-      <button class="admin-btn" id="openAdminBtn">🔐 لوحة الإدارة</button>
-      <button class="cart-btn" id="openCartBtn">
+      <button class="admin-btn" type="button" onclick="openAdminModal()">🔐 لوحة الإدارة</button>
+      <button class="cart-btn" type="button" onclick="openCartModal()">
         <span>السلة</span>
         <span class="cart-count" id="cartCount">0</span>
       </button>
@@ -500,18 +500,18 @@
   </section>
 
   <section class="controls">
-    <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن منتج..." />
+    <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن منتج..." oninput="handleSearch(this.value)" />
     <div class="categories" id="categoriesBar"></div>
   </section>
 
   <main class="products-grid" id="productsGrid"></main>
 
   <!-- نافذة السلة -->
-  <div class="modal-backdrop" id="cartModal">
-    <div class="modal-box">
+  <div class="modal-backdrop" id="cartModal" onclick="backdropClose(event, 'cartModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-header">
         <h3>سلة المشتريات</h3>
-        <button class="close-btn" id="closeCartBtn">✕</button>
+        <button class="close-btn" type="button" onclick="closeModal('cartModal')">✕</button>
       </div>
       <div id="cartItemsContainer"></div>
 
@@ -519,7 +519,7 @@
         <label for="couponInput">كود الخصم</label>
         <div class="coupon-box">
           <input type="text" id="couponInput" class="form-input" placeholder="اكتب كود الخصم هنا" />
-          <button class="secondary-action" id="applyCouponBtn" type="button">تطبيق</button>
+          <button class="secondary-action" type="button" onclick="applyCouponFromInput()">تطبيق</button>
         </div>
         <div id="couponStatus" class="coupon-status"></div>
       </div>
@@ -545,16 +545,16 @@
         <label for="customerNote">ملاحظات أو العنوان (اختياري)</label>
         <input type="text" id="customerNote" class="form-input" placeholder="العنوان أو أي ملاحظة" />
       </div>
-      <button class="primary-action" id="checkoutBtn">إرسال الطلب عبر الواتساب</button>
+      <button class="primary-action" type="button" onclick="checkoutWhatsApp()">إرسال الطلب عبر الواتساب</button>
     </div>
   </div>
 
   <!-- نافذة تسجيل الدخول والإدارة -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal-box">
+  <div class="modal-backdrop" id="adminModal" onclick="backdropClose(event, 'adminModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-header">
         <h3>لوحة تحكم المسؤول</h3>
-        <button class="close-btn" id="closeAdminBtn">✕</button>
+        <button class="close-btn" type="button" onclick="closeModal('adminModal')">✕</button>
       </div>
 
       <div id="adminLoginBox">
@@ -562,7 +562,7 @@
           <label for="adminPassInput">أدخل كلمة السر</label>
           <input type="password" id="adminPassInput" class="form-input" placeholder="كلمة السر" />
         </div>
-        <button class="primary-action" id="loginAdminBtn">دخول</button>
+        <button class="primary-action" type="button" onclick="loginAdmin()">دخول</button>
       </div>
 
       <div id="adminPanelBox" style="display: none;">
@@ -591,9 +591,9 @@
         </div>
         <div class="form-group">
           <label for="prodImgFile">أو اختر صورة من جهازك</label>
-          <input type="file" id="prodImgFile" class="form-input" accept="image/*" />
+          <input type="file" id="prodImgFile" class="form-input" accept="image/*" onchange="handleImageFile(event)" />
         </div>
-        <button class="primary-action" id="addProductBtn">➕ إضافة المنتج</button>
+        <button class="primary-action" type="button" onclick="addProduct()">➕ إضافة المنتج</button>
 
         <div class="section-box">
           <h4>المنتجات الحالية</h4>
@@ -619,14 +619,14 @@
             <label for="couponValueInput">قيمة الخصم (مثال: 15 للـ 15% أو 50 لـ 50 جنيه)</label>
             <input type="number" id="couponValueInput" class="form-input" placeholder="مثال: 15" min="1" />
           </div>
-          <button class="primary-action" id="addCouponBtn">🎟️ حفظ كود الخصم</button>
+          <button class="primary-action" type="button" onclick="addCoupon()">🎟️ حفظ كود الخصم</button>
           <div id="adminCouponsList" style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px;"></div>
         </div>
 
         <div class="section-box">
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="secondary-action" id="resetDefaultBtn">استعادة الافتراضي</button>
-            <button class="danger-btn" id="logoutAdminBtn">تسجيل الخروج</button>
+            <button class="secondary-action" type="button" onclick="resetDefaults()">استعادة الافتراضي</button>
+            <button class="danger-btn" type="button" onclick="logoutAdmin()">تسجيل الخروج</button>
           </div>
         </div>
       </div>
@@ -640,12 +640,12 @@
     const STORAGE_CART_KEY = "joker_store_cart_v1";
     const STORAGE_COUPONS_KEY = "joker_store_coupons_v1";
 
-    const DEFAULT_IMAGE = "data:image/svg+xml;utf8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
-        <rect width="400" height="260" fill="#222232"/>
-        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-family="Tahoma, sans-serif" font-size="20">Joker Store</text>
-      </svg>
-    `);
+    const DEFAULT_IMAGE = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">' +
+      '<rect width="400" height="260" fill="#222232"/>' +
+      '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-family="Tahoma, sans-serif" font-size="20">Joker Store</text>' +
+      '</svg>'
+    );
 
     const defaultProducts = [
       {
@@ -674,6 +674,7 @@
     let selectedCategory = "الكل";
     let searchQuery = "";
     let uploadedImageData = "";
+    let isAdminLoggedIn = false;
 
     function loadProducts() {
       try {
@@ -683,11 +684,13 @@
           if (Array.isArray(parsed) && parsed.length > 0) return parsed;
         }
       } catch (e) {}
-      return [...defaultProducts];
+      return defaultProducts.slice();
     }
 
     function saveProducts() {
-      localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(products));
+      try {
+        localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(products));
+      } catch (e) {}
     }
 
     function loadCart() {
@@ -699,7 +702,9 @@
     }
 
     function saveCart() {
-      localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+      try {
+        localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+      } catch (e) {}
     }
 
     function loadCoupons() {
@@ -710,62 +715,49 @@
           if (Array.isArray(parsed)) return parsed;
         }
       } catch (e) {}
-      return [...defaultCoupons];
+      return defaultCoupons.slice();
     }
 
     function saveCoupons() {
-      localStorage.setItem(STORAGE_COUPONS_KEY, JSON.stringify(coupons));
+      try {
+        localStorage.setItem(STORAGE_COUPONS_KEY, JSON.stringify(coupons));
+      } catch (e) {}
     }
 
     function formatPrice(val) {
-      return `${Number(val || 0).toLocaleString("ar-EG")} ج.م`;
+      return Number(val || 0).toLocaleString("ar-EG") + " ج.م";
     }
 
-    function getCartTotals() {
-      const subtotal = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
-      let discount = 0;
-      let activeCoupon = null;
-
-      if (appliedCouponCode) {
-        activeCoupon = coupons.find(
-          c => c.active && c.code.toUpperCase() === appliedCouponCode.toUpperCase()
-        );
-      }
-
-      if (activeCoupon && subtotal > 0) {
-        if (activeCoupon.type === "percent") {
-          discount = Math.round((subtotal * Number(activeCoupon.value)) / 100);
-        } else {
-          discount = Number(activeCoupon.value);
+    function openAdminModal() {
+      const modal = document.getElementById("adminModal");
+      if (!modal) return;
+      modal.classList.add("open");
+      if (isAdminLoggedIn) {
+        document.getElementById("adminLoginBox").style.display = "none";
+        document.getElementById("adminPanelBox").style.display = "block";
+        renderAdminProducts();
+        renderAdminCoupons();
+      } else {
+        document.getElementById("adminLoginBox").style.display = "block";
+        document.getElementById("adminPanelBox").style.display = "none";
+        const passInput = document.getElementById("adminPassInput");
+        if (passInput) {
+          passInput.value = "";
+          setTimeout(() => passInput.focus(), 50);
         }
-        if (discount > subtotal) discount = subtotal;
-        if (discount < 0) discount = 0;
       }
-
-      const total = Math.max(0, subtotal - discount);
-      return { subtotal, discount, total, activeCoupon };
     }
 
-    function renderCategories() {
-      const bar = document.getElementById("categoriesBar");
-      const cats = ["الكل", ...new Set(products.map(p => (p.category || "عام").trim()))];
-      bar.innerHTML = "";
-      cats.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.className = "cat-btn" + (selectedCategory === cat ? " active" : "");
-        btn.textContent = cat;
-        btn.onclick = () => {
-          selectedCategory = cat;
-          renderCategories();
-          renderProducts();
-        };
-        bar.appendChild(btn);
-      });
+    function openCartModal() {
+      const modal = document.getElementById("cartModal");
+      if (!modal) return;
+      renderCartModal();
+      modal.classList.add("open");
     }
 
-    function renderProducts() {
-      const grid = document.getElementById("productsGrid");
-      const filtered = products.filter(p => {
-        const matchesCat = selectedCategory === "الكل" || (p.category || "عام") === selectedCategory;
-        const q = searchQuery.trim().toLowerCase();
-        const matchesSearch = 
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.remove("open");
+    }
+
+    function backdropClose(event, id
