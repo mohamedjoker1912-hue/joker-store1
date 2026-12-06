@@ -13,7 +13,6 @@
       --text: #ffffff;
       --muted: #9e9e9e;
       --danger: #ff4d4d;
-      --success: #25D366;
     }
 
     * {
@@ -117,6 +116,11 @@
       align-items: center;
       justify-content: center;
       user-select: none;
+      cursor: pointer;
+    }
+
+    .brand-titles {
+      cursor: pointer;
     }
 
     .brand-titles h1 {
@@ -717,21 +721,21 @@
 
   <header class="header">
     <div class="brand-group">
-      <button type="button" class="icon-btn" onclick="openModal('menuModal')" aria-label="القائمة">
+      <button type="button" class="icon-btn" id="openMenuBtn" aria-label="القائمة">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
-      <div class="logo-badge" onclick="handleSecretLogoTap()" title="Joker Store">J</div>
-      <div class="brand-titles" onclick="goHome()">
+      <div class="logo-badge" id="secretLogoBtn" title="Joker Store">J</div>
+      <div class="brand-titles" id="brandHomeBtn">
         <h1>JOKER STORE</h1>
         <span>متجر الجوكر</span>
       </div>
     </div>
 
     <div class="header-actions">
-      <button type="button" class="icon-btn" onclick="toggleSearch()" aria-label="بحث">
+      <button type="button" class="icon-btn" id="searchToggleBtn" aria-label="بحث">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </button>
-      <button type="button" class="cart-pill-btn" onclick="openCart()">
+      <button type="button" class="cart-pill-btn" id="headerCartBtn">
         <span id="headerCartCount" class="cart-count-badge">0</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       </button>
@@ -739,15 +743,15 @@
   </header>
 
   <div id="searchWrap" class="search-bar-wrap">
-    <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن ساعة، عطر، نظارة..." oninput="renderProducts()" />
+    <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن ساعة، عطر، نظارة..." />
   </div>
 
   <div class="cats-strip" id="catsStrip">
-    <button type="button" class="cat-chip active" data-cat="الكل" onclick="selectCategory('الكل')">الكل</button>
-    <button type="button" class="cat-chip" data-cat="ساعات" onclick="selectCategory('ساعات')">ساعات</button>
-    <button type="button" class="cat-chip" data-cat="عطور" onclick="selectCategory('عطور')">عطور</button>
-    <button type="button" class="cat-chip" data-cat="نظارات" onclick="selectCategory('نظارات')">نظارات</button>
-    <button type="button" class="cat-chip" data-cat="إكسسوارات" onclick="selectCategory('إكسسوارات')">إكسسوارات</button>
+    <button type="button" class="cat-chip active" data-cat="الكل">الكل</button>
+    <button type="button" class="cat-chip" data-cat="ساعات">ساعات</button>
+    <button type="button" class="cat-chip" data-cat="عطور">عطور</button>
+    <button type="button" class="cat-chip" data-cat="نظارات">نظارات</button>
+    <button type="button" class="cat-chip" data-cat="إكسسوارات">إكسسوارات</button>
   </div>
 
   <main class="container">
@@ -756,19 +760,19 @@
       <h2 class="hero-title">فخامة الأسود والأبيض..<br>مصممة للرجل الواثق</h2>
       <p class="hero-desc">تسوق أحدث الساعات الملكية، العطور الثابتة، والإكسسوارات الرجالية بتجربة سريعة وتوصيل لباب البيت.</p>
       <div class="hero-btns">
-        <button type="button" class="btn-white" onclick="scrollToProducts()">تصفح كل المنتجات ←</button>
-        <button type="button" class="btn-dark" onclick="selectCategory('إكسسوارات'); scrollToProducts();">عروض البوكسات</button>
+        <button type="button" class="btn-white" id="heroBrowseBtn">تصفح كل المنتجات ←</button>
+        <button type="button" class="btn-dark" id="heroBoxesBtn">عروض البوكسات</button>
       </div>
     </section>
 
     <section id="categoriesSection">
       <div class="section-head">
         <h3 class="section-title">تصفح حسب القسم</h3>
-        <button type="button" class="link-muted" onclick="selectCategory('الكل'); scrollToProducts();">عرض الكل</button>
+        <button type="button" class="link-muted" id="showAllCatsBtn">عرض الكل</button>
       </div>
 
       <div class="categories-grid">
-        <button type="button" class="cat-box" onclick="selectCategory('ساعات'); scrollToProducts();">
+        <button type="button" class="cat-box" data-cat-box="ساعات">
           <div class="cat-box-info">
             <h3>ساعات</h3>
             <span id="count-ساعات">0 منتجات</span>
@@ -776,7 +780,7 @@
           <div class="cat-arrow">&larr;</div>
         </button>
 
-        <button type="button" class="cat-box" onclick="selectCategory('عطور'); scrollToProducts();">
+        <button type="button" class="cat-box" data-cat-box="عطور">
           <div class="cat-box-info">
             <h3>عطور</h3>
             <span id="count-عطور">0 منتجات</span>
@@ -784,7 +788,7 @@
           <div class="cat-arrow">&larr;</div>
         </button>
 
-        <button type="button" class="cat-box" onclick="selectCategory('نظارات'); scrollToProducts();">
+        <button type="button" class="cat-box" data-cat-box="نظارات">
           <div class="cat-box-info">
             <h3>نظارات</h3>
             <span id="count-نظارات">0 منتجات</span>
@@ -792,7 +796,7 @@
           <div class="cat-arrow">&larr;</div>
         </button>
 
-        <button type="button" class="cat-box" onclick="selectCategory('إكسسوارات'); scrollToProducts();">
+        <button type="button" class="cat-box" data-cat-box="إكسسوارات">
           <div class="cat-box-info">
             <h3>إكسسوارات</h3>
             <span id="count-إكسسوارات">0 منتجات</span>
@@ -812,15 +816,21 @@
   </main>
 
   <nav class="bottom-nav">
-    <button type="button" class="nav-item active" id="nav-home" onclick="goHome()">
+    <button type="button" class="nav-item active" id="nav-home">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
       <span>الرئيسية</span>
     </button>
 
-    <button type="button" class="nav-item" id="nav-cats" onclick="scrollToCategories()">
+    <button type="button" class="nav-item" id="nav-cats">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
       <span>الأقسام</span>
     </button>
 
-    <button type="button" class="nav-item" id="nav-fav" onclick="toggleFavoritesView()">
-      <svg width="20" height="20" 
+    <button type="button" class="nav-item" id="nav-fav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>المفضلة</span>
+    </button>
+
+    <button type="button" class="nav-item" id="nav-cart">
+      <span id="navCartBadge" class="nav-badge">0</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><pat
