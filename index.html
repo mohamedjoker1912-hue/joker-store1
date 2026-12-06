@@ -12,8 +12,6 @@
       --border: #262626;
       --text: #ffffff;
       --muted: #9e9e9e;
-      --accent: #ffffff;
-      --accent-text: #000000;
       --danger: #ff4d4d;
       --success: #25D366;
     }
@@ -31,7 +29,7 @@
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 85px;
+      padding-bottom: 90px;
     }
 
     button, input, select, textarea {
@@ -44,14 +42,13 @@
       cursor: pointer;
       border: none;
       background: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.14s ease, opacity 0.14s ease;
     }
 
     button:active {
       transform: scale(0.96);
     }
 
-    /* الشريط العلوي للعداد */
     .top-ticker {
       background: #000000;
       border-bottom: 1px solid var(--border);
@@ -74,13 +71,11 @@
       border-radius: 999px;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.5px;
       font-size: 12px;
     }
 
-    /* الهيدر الرئيسي */
     .header {
-      background: rgba(10, 10, 10, 0.95);
+      background: rgba(10, 10, 10, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
@@ -107,8 +102,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-      color: #fff;
+      color: #ffffff;
     }
 
     .logo-badge {
@@ -128,7 +122,6 @@
     .brand-titles h1 {
       font-size: 16px;
       font-weight: 900;
-      letter-spacing: 0.8px;
       line-height: 1.2;
     }
 
@@ -169,7 +162,6 @@
       font-weight: 900;
     }
 
-    /* شريط الفلاتر الأفقية */
     .cats-strip {
       display: flex;
       gap: 8px;
@@ -192,7 +184,6 @@
       font-size: 13px;
       font-weight: 700;
       white-space: nowrap;
-      transition: all 0.2s ease;
     }
 
     .cat-chip.active {
@@ -201,7 +192,6 @@
       border-color: #ffffff;
     }
 
-    /* شريط البحث المنبثق */
     .search-bar-wrap {
       display: none;
       padding: 10px 16px;
@@ -215,15 +205,14 @@
 
     .search-input {
       width: 100%;
-      background: #000;
+      background: #000000;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 11px 14px;
       font-size: 14px;
-      color: #fff;
+      color: #ffffff;
     }
 
-    /* البانر الترحيبي المتحرك */
     .container {
       max-width: 680px;
       margin: 0 auto;
@@ -234,33 +223,8 @@
       background: radial-gradient(circle at top left, #222222 0%, #0d0d0d 75%);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 26px 22px;
-      position: relative;
-      overflow: hidden;
+      padding: 24px 20px;
       margin-bottom: 24px;
-      animation: fadeSlideUp 0.6s ease both;
-    }
-
-    .hero-card::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.05) 50%, transparent 60%);
-      animation: sheen 5s infinite linear;
-      pointer-events: none;
-    }
-
-    @keyframes sheen {
-      0% { transform: translateX(30%); }
-      100% { transform: translateX(-30%); }
-    }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .hero-tag {
@@ -271,22 +235,21 @@
       font-weight: 900;
       padding: 5px 12px;
       border-radius: 999px;
-      letter-spacing: 0.8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero-title {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 900;
       line-height: 1.3;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .hero-desc {
       font-size: 13.5px;
       color: var(--muted);
       line-height: 1.6;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .hero-btns {
@@ -322,7 +285,6 @@
       gap: 6px;
     }
 
-    /* عناوين الأقسام */
     .section-head {
       display: flex;
       align-items: center;
@@ -353,7 +315,6 @@
       font-weight: 600;
     }
 
-    /* شبكة الأقسام */
     .categories-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -395,7 +356,6 @@
       font-size: 14px;
     }
 
-    /* شبكة المنتجات */
     .products-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -409,7 +369,6 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      position: relative;
     }
 
     .product-img-wrap {
@@ -433,25 +392,24 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(0, 0, 0, 0.75);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 15px;
-      color: #fff;
+      color: #ffffff;
     }
 
     .fav-btn.active {
       color: #ff4d4d;
-      background: #000;
     }
 
     .product-cat-badge {
       position: absolute;
       bottom: 8px;
       right: 8px;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.85);
       border: 1px solid var(--border);
       padding: 3px 9px;
       border-radius: 999px;
@@ -477,10 +435,6 @@
       color: var(--muted);
       margin-bottom: 10px;
       line-height: 1.4;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
 
     .product-footer {
@@ -505,13 +459,12 @@
       border-radius: 10px;
     }
 
-    /* شريط التنقل السفلي */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(10, 10, 10, 0.96);
+      background: rgba(10, 10, 10, 0.97);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
@@ -552,11 +505,10 @@
       padding: 0 4px;
     }
 
-    /* النوافذ المنبثقة (Modals & Drawers) */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.85);
       z-index: 200;
       display: none;
       align-items: flex-end;
@@ -576,12 +528,6 @@
       max-height: 90vh;
       overflow-y: auto;
       padding: 20px 18px 30px;
-      animation: slideUp 0.25s ease;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
     }
 
     .modal-header {
@@ -610,7 +556,6 @@
       justify-content: center;
     }
 
-    /* عناصر النماذج */
     .form-group {
       margin-bottom: 12px;
     }
@@ -633,7 +578,6 @@
       color: #ffffff;
     }
 
-    /* القائمة الجانبية */
     .drawer-list {
       display: flex;
       flex-direction: column;
@@ -653,7 +597,6 @@
       font-weight: 800;
     }
 
-    /* عناصر السلة */
     .cart-item {
       display: flex;
       align-items: center;
@@ -692,7 +635,6 @@
       font-weight: 900;
     }
 
-    /* تبويبات الإدارة */
     .admin-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -715,9 +657,8 @@
       color: #000000;
     }
 
-    /* الدردشة داخل الموقع */
     .chat-box {
-      height: 260px;
+      height: 240px;
       overflow-y: auto;
       background: #080808;
       border: 1px solid var(--border);
@@ -750,7 +691,6 @@
       align-self: flex-end;
     }
 
-    /* إشعار Toast */
     .toast {
       position: fixed;
       top: 95px;
@@ -763,26 +703,21 @@
       font-size: 13px;
       font-weight: 900;
       z-index: 999;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
       display: none;
     }
   </style>
 </head>
 <body>
-
-  <!-- إشعار سريع -->
   <div id="toast" class="toast"></div>
 
-  <!-- العداد التنازلي العلوي -->
   <div class="top-ticker">
-    <span>⚡ عروض الجوكر الحصرية:</span>
+    <span>⚡ توصيل سريع • عروض الجوكر الحصرية:</span>
     <span id="countdownTimer" class="timer-pill">02:59:59</span>
   </div>
 
-  <!-- الهيدر الرئيسي -->
   <header class="header">
     <div class="brand-group">
-      <button class="icon-btn" onclick="openModal('menuModal')" aria-label="القائمة">
+      <button type="button" class="icon-btn" onclick="openModal('menuModal')" aria-label="القائمة">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
       <div class="logo-badge" onclick="handleSecretLogoTap()" title="Joker Store">J</div>
@@ -793,65 +728,99 @@
     </div>
 
     <div class="header-actions">
-      <button class="icon-btn" onclick="toggleSearch()" aria-label="بحث">
+      <button type="button" class="icon-btn" onclick="toggleSearch()" aria-label="بحث">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </button>
-      <button class="cart-pill-btn" onclick="openCart()">
+      <button type="button" class="cart-pill-btn" onclick="openCart()">
         <span id="headerCartCount" class="cart-count-badge">0</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       </button>
     </div>
   </header>
 
-  <!-- شريط البحث -->
   <div id="searchWrap" class="search-bar-wrap">
     <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن ساعة، عطر، نظارة..." oninput="renderProducts()" />
   </div>
 
-  <!-- شريط التصنيفات السريعة -->
   <div class="cats-strip" id="catsStrip">
-    <button class="cat-chip active" data-cat="الكل" onclick="selectCategory('الكل')">الكل</button>
-    <button class="cat-chip" data-cat="ساعات" onclick="selectCategory('ساعات')">ساعات</button>
-    <button class="cat-chip" data-cat="عطور" onclick="selectCategory('عطور')">عطور</button>
-    <button class="cat-chip" data-cat="نظارات" onclick="selectCategory('نظارات')">نظارات</button>
-    <button class="cat-chip" data-cat="إكسسوارات" onclick="selectCategory('إكسسوارات')">إكسسوارات</button>
+    <button type="button" class="cat-chip active" data-cat="الكل" onclick="selectCategory('الكل')">الكل</button>
+    <button type="button" class="cat-chip" data-cat="ساعات" onclick="selectCategory('ساعات')">ساعات</button>
+    <button type="button" class="cat-chip" data-cat="عطور" onclick="selectCategory('عطور')">عطور</button>
+    <button type="button" class="cat-chip" data-cat="نظارات" onclick="selectCategory('نظارات')">نظارات</button>
+    <button type="button" class="cat-chip" data-cat="إكسسوارات" onclick="selectCategory('إكسسوارات')">إكسسوارات</button>
   </div>
 
-  <!-- المحتوى الرئيسي -->
   <main class="container">
-    <!-- البانر الترحيبي المتحرك -->
     <section id="heroSection" class="hero-card">
       <div class="hero-tag">JOKER EXCLUSIVE 2026</div>
       <h2 class="hero-title">فخامة الأسود والأبيض..<br>مصممة للرجل الواثق</h2>
       <p class="hero-desc">تسوق أحدث الساعات الملكية، العطور الثابتة، والإكسسوارات الرجالية بتجربة سريعة وتوصيل لباب البيت.</p>
       <div class="hero-btns">
-        <button class="btn-white" onclick="scrollToProducts()">تصفح كل المنتجات ←</button>
-        <button class="btn-dark" onclick="selectCategory('إكسسوارات'); scrollToProducts();">عروض البوكسات</button>
+        <button type="button" class="btn-white" onclick="scrollToProducts()">تصفح كل المنتجات ←</button>
+        <button type="button" class="btn-dark" onclick="selectCategory('إكسسوارات'); scrollToProducts();">عروض البوكسات</button>
       </div>
     </section>
 
-    <!-- تصفح حسب القسم -->
     <section id="categoriesSection">
       <div class="section-head">
         <h3 class="section-title">تصفح حسب القسم</h3>
-        <button class="link-muted" onclick="selectCategory('الكل'); scrollToProducts();">عرض الكل</button>
+        <button type="button" class="link-muted" onclick="selectCategory('الكل'); scrollToProducts();">عرض الكل</button>
       </div>
 
       <div class="categories-grid">
-        <button class="cat-box" onclick="selectCategory('ساعات'); scrollToProducts();">
+        <button type="button" class="cat-box" onclick="selectCategory('ساعات'); scrollToProducts();">
           <div class="cat-box-info">
             <h3>ساعات</h3>
             <span id="count-ساعات">0 منتجات</span>
           </div>
-          <div class="cat-arrow">←</div>
+          <div class="cat-arrow">&larr;</div>
         </button>
 
-        <button class="cat-box" onclick="selectCategory('عطور'); scrollToProducts();">
+        <button type="button" class="cat-box" onclick="selectCategory('عطور'); scrollToProducts();">
           <div class="cat-box-info">
             <h3>عطور</h3>
             <span id="count-عطور">0 منتجات</span>
           </div>
-          <div class="cat-arrow">←</div>
+          <div class="cat-arrow">&larr;</div>
         </button>
 
-        
+        <button type="button" class="cat-box" onclick="selectCategory('نظارات'); scrollToProducts();">
+          <div class="cat-box-info">
+            <h3>نظارات</h3>
+            <span id="count-نظارات">0 منتجات</span>
+          </div>
+          <div class="cat-arrow">&larr;</div>
+        </button>
+
+        <button type="button" class="cat-box" onclick="selectCategory('إكسسوارات'); scrollToProducts();">
+          <div class="cat-box-info">
+            <h3>إكسسوارات</h3>
+            <span id="count-إكسسوارات">0 منتجات</span>
+          </div>
+          <div class="cat-arrow">&larr;</div>
+        </button>
+      </div>
+    </section>
+
+    <section id="productsSection">
+      <div class="section-head">
+        <h3 class="section-title" id="productsHeading">أحدث المنتجات</h3>
+        <span class="link-muted" id="visibleProductsCount"></span>
+      </div>
+      <div id="productsGrid" class="products-grid"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" id="nav-home" onclick="goHome()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>الرئيسية</span>
+    </button>
+
+    <button type="button" class="nav-item" id="nav-cats" onclick="scrollToCategories()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      <span>الأقسام</span>
+    </button>
+
+    <button type="button" class="nav-item" id="nav-fav" onclick="toggleFavoritesView()">
+      <svg width="20" height="20" 
