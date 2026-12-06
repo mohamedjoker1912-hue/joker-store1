@@ -2,132 +2,140 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joker Store | متجر الجوكر</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>متجر الجوكر - Joker Store</title>
   <style>
     :root {
       --bg: #070707;
-      --surface: #121212;
-      --surface-2: #1a1a1a;
-      --ink: #ffffff;
-      --muted: #b0b0b0;
-      --line: #2a2a2a;
+      --surface: #111111;
+      --surface-2: #191919;
+      --border: #262626;
+      --text: #ffffff;
+      --muted: #9e9e9e;
       --accent: #ffffff;
-      --accent-ink: #070707;
+      --accent-text: #000000;
+      --danger: #ff4d4d;
+      --success: #25D366;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
     }
 
     html, body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      line-height: 1.5;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
       overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
+      padding-bottom: 85px;
     }
 
     button, input, select, textarea {
-      font: inherit;
+      font-family: inherit;
       color: inherit;
+      outline: none;
     }
 
     button {
       cursor: pointer;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      color: var(--ink);
-      border-radius: 10px;
-      padding: 10px 14px;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      border: none;
+      background: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
     button:active {
-      transform: scale(0.98);
+      transform: scale(0.96);
     }
 
-    button.primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      background: #0d0d0d;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      outline: none;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: #ffffff;
-    }
-
-    /* شريط العروض العلوي */
-    .top-bar {
-      background: #ffffff;
-      color: #070707;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 14px;
+    /* الشريط العلوي للعداد */
+    .top-ticker {
+      background: #000000;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-    }
-
-    /* الهيدر */
-    header.site-header {
+      justify-content: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(7, 7, 7, 0.92);
+      z-index: 100;
+    }
+
+    .timer-pill {
+      background: #ffffff;
+      color: #000000;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+      font-size: 12px;
+    }
+
+    /* الهيدر الرئيسي */
+    .header {
+      background: rgba(10, 10, 10, 0.95);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      position: sticky;
+      top: 37px;
+      z-index: 99;
     }
 
-    .brand {
+    .brand-group {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border: 1px solid #ffffff;
-      border-radius: 9px;
-      display: grid;
-      place-items: center;
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: #fff;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #000000;
       font-weight: 900;
-      font-size: 18px;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
     }
 
-    .brand-title {
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: 0.4px;
+    .brand-titles h1 {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      line-height: 1.2;
     }
 
-    .brand-sub {
+    .brand-titles span {
       font-size: 11px;
       color: var(--muted);
+      display: block;
     }
 
     .header-actions {
@@ -136,675 +144,714 @@
       gap: 8px;
     }
 
-    .icon-btn {
-      position: relative;
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      display: grid;
-      place-items: center;
-      border-radius: 10px;
-    }
-
-    .badge {
-      position: absolute;
-      top: -5px;
-      left: -5px;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
-      border-radius: 99px;
+    .cart-pill-btn {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
       background: #ffffff;
-      color: #070707;
-      font-size: 11px;
+      color: #000000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-weight: 800;
-      display: grid;
-      place-items: center;
     }
 
-    /* شريط الأقسام الأفقي */
-    .cat-strip {
+    .cart-count-badge {
+      background: #000000;
+      color: #ffffff;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+
+    /* شريط الفلاتر الأفقية */
+    .cats-strip {
       display: flex;
       gap: 8px;
-      padding: 10px 14px;
       overflow-x: auto;
-      border-bottom: 1px solid var(--line);
-      background: var(--bg);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
       scrollbar-width: none;
     }
 
-    .cat-strip::-webkit-scrollbar {
+    .cats-strip::-webkit-scrollbar {
       display: none;
     }
 
-    .chip {
-      white-space: nowrap;
-      padding: 7px 14px;
+    .cat-chip {
+      padding: 8px 18px;
       border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
       font-size: 13px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-    }
-
-    .chip.active {
-      background: #ffffff;
-      color: #070707;
-      border-color: #ffffff;
       font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.2s ease;
     }
 
-    /* الحاوية الرئيسية */
-    main {
-      max-width: 980px;
+    .cat-chip.active {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    /* شريط البحث المنبثق */
+    .search-bar-wrap {
+      display: none;
+      padding: 10px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-bar-wrap.open {
+      display: block;
+    }
+
+    .search-input {
+      width: 100%;
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    /* البانر الترحيبي المتحرك */
+    .container {
+      max-width: 680px;
       margin: 0 auto;
-      padding: 16px 14px 88px;
+      padding: 16px;
     }
 
-    .page-head {
+    .hero-card {
+      background: radial-gradient(circle at top left, #222222 0%, #0d0d0d 75%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 22px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+      animation: fadeSlideUp 0.6s ease both;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.05) 50%, transparent 60%);
+      animation: sheen 5s infinite linear;
+      pointer-events: none;
+    }
+
+    @keyframes sheen {
+      0% { transform: translateX(30%); }
+      100% { transform: translateX(-30%); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: #ffffff;
+      color: #000000;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .hero-btns {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: #000000;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-dark {
+      background: #141414;
+      color: #ffffff;
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* عناوين الأقسام */
+    .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
       margin-bottom: 14px;
     }
 
     .section-title {
       font-size: 17px;
-      font-weight: 800;
-      border-right: 3px solid #ffffff;
-      padding-right: 10px;
-    }
-
-    /* بانر الهيرو */
-    .hero {
-      border: 1px solid var(--line);
-      background: linear-gradient(160deg, #161616 0%, #0a0a0a 100%);
-      border-radius: 16px;
-      padding: 20px 16px;
-      margin-bottom: 20px;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border: 1px solid #ffffff;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .hero h1 {
-      font-size: 24px;
-      line-height: 1.3;
-      margin-bottom: 8px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 16px;
-    }
-
-    .hero-btns {
+      font-weight: 900;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* شبكة عمودين دائماً */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .cat-card {
-      padding: 14px;
-      justify-content: space-between;
-      gap: 10px;
-      min-height: 104px;
-    }
-
-    .cat-card-top {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
-    .cat-card-name {
+    .section-title::before {
+      content: "";
+      width: 3px;
+      height: 18px;
+      background: #ffffff;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .link-muted {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* شبكة الأقسام */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .cat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: right;
+    }
+
+    .cat-box-info h3 {
       font-size: 15px;
       font-weight: 800;
+      margin-bottom: 4px;
     }
 
-    .cat-card-count {
+    .cat-box-info span {
       font-size: 12px;
       color: var(--muted);
     }
 
-    .prod-thumb-wrap {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      background: #0d0d0d;
-      overflow: hidden;
-      cursor: pointer;
+    .cat-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
     }
 
-    .prod-thumb-wrap img {
+    /* شبكة المنتجات */
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .product-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #161616;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
     }
 
     .fav-btn {
       position: absolute;
-      top: 8px;
-      left: 8px;
-      width: 32px;
-      height: 32px;
-      padding: 0;
+      top: 10px;
+      left: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .fav-btn.active {
+      color: #ff4d4d;
+      background: #000;
+    }
+
+    .product-cat-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.8);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
       border-radius: 999px;
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-      background: rgba(7, 7, 7, 0.78);
+      font-size: 10px;
+      font-weight: 700;
     }
 
-    .fav-btn.saved {
-      background: #ffffff;
-      color: #070707;
-      border-color: #ffffff;
-    }
-
-    .prod-body {
-      padding: 10px;
+    .product-body {
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
       flex: 1;
     }
 
-    .prod-cat {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .prod-title {
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .prod-price {
+    .product-name {
       font-size: 14px;
       font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .product-specs {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-footer {
       margin-top: auto;
-    }
-
-    .prod-actions {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 6px;
-      margin-top: 6px;
     }
 
-    .prod-actions button {
-      flex: 1;
-      padding: 8px 10px;
+    .product-price {
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .add-cart-btn {
+      background: #ffffff;
+      color: #000000;
       font-size: 12px;
-    }
-
-    /* صفحة تفاصيل المنتج */
-    .detail-gallery {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .detail-main-img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-    }
-
-    .thumbs-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-    }
-
-    .thumbs-row img {
-      width: 64px;
-      height: 64px;
-      object-fit: cover;
+      font-weight: 800;
+      padding: 7px 12px;
       border-radius: 10px;
-      border: 1px solid var(--line);
-      cursor: pointer;
-      opacity: 0.65;
     }
 
-    .thumbs-row img.active {
-      opacity: 1;
-      border-color: #ffffff;
-    }
-
-    .box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 0;
-      border-bottom: 1px solid #202020;
-    }
-
-    .row:last-child {
-      border-bottom: none;
-    }
-
-    .qty-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .qty-box button {
-      width: 30px;
-      height: 30px;
-      padding: 0;
-    }
-
-    /* القائمة الجانبية */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      z-index: 50;
-      display: none;
-    }
-
-    .drawer-backdrop.open {
-      display: block;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: min(320px, 86vw);
-      height: 100vh;
-      background: var(--surface);
-      border-left: 1px solid var(--line);
-      z-index: 60;
-      padding: 16px;
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow-y: auto;
-    }
-
-    .drawer.open {
-      display: flex;
-    }
-
-    .drawer-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .drawer-item {
-      text-align: right;
-      width: 100%;
-      padding: 11px 12px;
-      background: var(--surface-2);
-    }
-
-    /* نافذة كلمة سر الإدارة */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      z-index: 70;
-      display: none;
-      place-items: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: grid;
-    }
-
-    .modal {
-      width: min(380px, 100%);
-      background: var(--surface);
-      border: 1px solid #ffffff;
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    /* الشريط السفلي */
-    nav.bottom-nav {
+    /* شريط التنقل السفلي */
+    .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 35;
       background: rgba(10, 10, 10, 0.96);
-      border-top: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px 12px;
+      z-index: 98;
     }
 
-    nav.bottom-nav button {
-      position: relative;
-      background: transparent;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 4px;
-      font-size: 11px;
+    .nav-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
       color: var(--muted);
+      position: relative;
     }
 
-    nav.bottom-nav button.active {
+    .nav-item.active {
       color: #ffffff;
-      font-weight: 700;
     }
 
-    .toast {
-      position: fixed;
-      bottom: 72px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
+    .nav-badge {
+      position: absolute;
+      top: -4px;
+      right: 24%;
       background: #ffffff;
-      color: #070707;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 9px 16px;
+      color: #000000;
+      font-size: 10px;
+      font-weight: 900;
+      min-width: 17px;
+      height: 17px;
       border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    /* النوافذ المنبثقة (Modals & Drawers) */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 200;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
     }
 
-    .muted {
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px 18px 30px;
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h2 {
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* عناصر النماذج */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
       color: var(--muted);
-      font-size: 13px;
+      margin-bottom: 6px;
+      font-weight: 700;
     }
 
-    .stack {
+    .form-control {
+      width: 100%;
+      background: #080808;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14px;
+      color: #ffffff;
+    }
+
+    /* القائمة الجانبية */
+    .drawer-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .tabs-row {
+    .drawer-btn {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    /* عناصر السلة */
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #0b0b0b;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .cart-item img {
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
       gap: 8px;
-      overflow-x: auto;
-      margin-bottom: 14px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-weight: 900;
+    }
+
+    /* تبويبات الإدارة */
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .admin-tab {
+      background: #0a0a0a;
+      border: 1px solid var(--border);
+      padding: 9px 4px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .admin-tab.active {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    /* الدردشة داخل الموقع */
+    .chat-box {
+      height: 260px;
+      overflow-y: auto;
+      background: #080808;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .msg-bubble {
+      max-width: 82%;
+      padding: 9px 13px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .msg-store {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+
+    .msg-user {
+      background: #ffffff;
+      color: #000000;
+      font-weight: 700;
+      align-self: flex-end;
+    }
+
+    /* إشعار Toast */
+    .toast {
+      position: fixed;
+      top: 95px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffffff;
+      color: #000000;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      z-index: 999;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+      display: none;
     }
   </style>
 </head>
 <body>
-  <div class="top-bar">
-    <span>JOKER STORE • توصيل سريع</span>
-    <span id="countdown">02:59:42</span>
+
+  <!-- إشعار سريع -->
+  <div id="toast" class="toast"></div>
+
+  <!-- العداد التنازلي العلوي -->
+  <div class="top-ticker">
+    <span>⚡ عروض الجوكر الحصرية:</span>
+    <span id="countdownTimer" class="timer-pill">02:59:59</span>
   </div>
 
-  <header class="site-header">
-    <div class="brand" onclick="navigate('home')" style="cursor:pointer;">
-      <div class="brand-mark">J</div>
-      <div>
-        <div class="brand-title">JOKER STORE</div>
-        <div class="brand-sub">متجر الجوكر</div>
+  <!-- الهيدر الرئيسي -->
+  <header class="header">
+    <div class="brand-group">
+      <button class="icon-btn" onclick="openModal('menuModal')" aria-label="القائمة">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="logo-badge" onclick="handleSecretLogoTap()" title="Joker Store">J</div>
+      <div class="brand-titles" onclick="goHome()">
+        <h1>JOKER STORE</h1>
+        <span>متجر الجوكر</span>
       </div>
     </div>
 
     <div class="header-actions">
-      <button class="icon-btn" title="المفضلة" onclick="navigate('favorites')">
-        ♡
-        <span class="badge" id="favCount">0</span>
+      <button class="icon-btn" onclick="toggleSearch()" aria-label="بحث">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </button>
-      <button class="icon-btn" title="السلة" onclick="navigate('cart')">
-        🛒
-        <span class="badge" id="cartCount">0</span>
+      <button class="cart-pill-btn" onclick="openCart()">
+        <span id="headerCartCount" class="cart-count-badge">0</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       </button>
-      <button class="icon-btn" title="القائمة" onclick="toggleDrawer(true)">☰</button>
     </div>
   </header>
 
-  <div class="cat-strip" id="topCatStrip"></div>
-
-  <main id="app"></main>
-
-  <!-- القائمة الجانبية (زر الإدارة يظهر فقط بعد تفعيل وضع المالك أو كتابة رمز سري في البحث/القائمة) -->
-  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
-  <aside class="drawer" id="drawer">
-    <div>
-      <div class="row" style="padding-top:0;">
-        <strong>القائمة الرئيسية</strong>
-        <button onclick="toggleDrawer(false)" style="padding:6px 10px;">✕</button>
-      </div>
-      <div class="drawer-list" id="drawerLinks"></div>
-    </div>
-    <div class="stack" style="margin-top:20px;">
-      <button id="ownerUnlockBtn" onclick="openAdminModal()">دخول الإدارة</button>
-      <button id="ownerPanelBtn" class="primary" style="display:none;" onclick="toggleDrawer(false); navigate('admin');">لوحة الإدارة</button>
-    </div>
-  </aside>
-
-  <!-- نافذة كلمة السر -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal">
-      <h3 style="margin-bottom:6px;">الدخول إلى الإدارة</h3>
-      <p class="muted" style="margin-bottom:12px;">أدخل الرمز السري الخاص بك للوصول إلى لوحة التحكم.</p>
-      <form id="adminLoginForm" class="stack">
-        <input type="password" id="adminPassInput" placeholder="الرمز السري" required />
-        <div style="display:flex; gap:8px;">
-          <button type="submit" class="primary" style="flex:1;">دخول</button>
-          <button type="button" onclick="closeAdminModal()">إلغاء</button>
-        </div>
-      </form>
-    </div>
+  <!-- شريط البحث -->
+  <div id="searchWrap" class="search-bar-wrap">
+    <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن ساعة، عطر، نظارة..." oninput="renderProducts()" />
   </div>
 
-  <nav class="bottom-nav">
-    <button id="bnav-home" class="active" onclick="navigate('home')"><span>🏠</span><span>الرئيسية</span></button>
-    <button id="bnav-categories" onclick="navigate('categories')"><span>🗂️</span><span>الأقسام</span></button>
-    <button id="bnav-favorites" onclick="navigate('favorites')"><span>♡</span><span>المفضلة</span></button>
-    <button id="bnav-cart" onclick="navigate('cart')"><span>🛒</span><span>السلة</span></button>
-  </nav>
+  <!-- شريط التصنيفات السريعة -->
+  <div class="cats-strip" id="catsStrip">
+    <button class="cat-chip active" data-cat="الكل" onclick="selectCategory('الكل')">الكل</button>
+    <button class="cat-chip" data-cat="ساعات" onclick="selectCategory('ساعات')">ساعات</button>
+    <button class="cat-chip" data-cat="عطور" onclick="selectCategory('عطور')">عطور</button>
+    <button class="cat-chip" data-cat="نظارات" onclick="selectCategory('نظارات')">نظارات</button>
+    <button class="cat-chip" data-cat="إكسسوارات" onclick="selectCategory('إكسسوارات')">إكسسوارات</button>
+  </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+    <!-- البانر الترحيبي المتحرك -->
+    <section id="heroSection" class="hero-card">
+      <div class="hero-tag">JOKER EXCLUSIVE 2026</div>
+      <h2 class="hero-title">فخامة الأسود والأبيض..<br>مصممة للرجل الواثق</h2>
+      <p class="hero-desc">تسوق أحدث الساعات الملكية، العطور الثابتة، والإكسسوارات الرجالية بتجربة سريعة وتوصيل لباب البيت.</p>
+      <div class="hero-btns">
+        <button class="btn-white" onclick="scrollToProducts()">تصفح كل المنتجات ←</button>
+        <button class="btn-dark" onclick="selectCategory('إكسسوارات'); scrollToProducts();">عروض البوكسات</button>
+      </div>
+    </section>
 
-  <script>
-    const STORAGE_KEY = 'joker_store_v2';
+    <!-- تصفح حسب القسم -->
+    <section id="categoriesSection">
+      <div class="section-head">
+        <h3 class="section-title">تصفح حسب القسم</h3>
+        <button class="link-muted" onclick="selectCategory('الكل'); scrollToProducts();">عرض الكل</button>
+      </div>
 
-    function svgPlaceholder(label) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
-        <rect width="600" height="600" fill="#121212"/>
-        <rect x="28" y="28" width="544" height="544" rx="28" fill="none" stroke="#333333" stroke-width="3"/>
-        <text x="300" y="290" fill="#ffffff" font-family="Arial, sans-serif" font-size="34" font-weight="bold" text-anchor="middle">JOKER STORE</text>
-        <text x="300" y="340" fill="#a8a8a8" font-family="Arial, sans-serif" font-size="22" text-anchor="middle">${label}</text>
-      </svg>`;
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
+      <div class="categories-grid">
+        <button class="cat-box" onclick="selectCategory('ساعات'); scrollToProducts();">
+          <div class="cat-box-info">
+            <h3>ساعات</h3>
+            <span id="count-ساعات">0 منتجات</span>
+          </div>
+          <div class="cat-arrow">←</div>
+        </button>
 
-    const defaultState = {
-      pin: '1912',
-      isOwnerUnlocked: false,
-      whatsapp: '201000000000',
-      shippingFee: 50,
-      promoCodes: [
-        { code: 'JOKER10', discountPercent: 10, minOrder: 300 }
-      ],
-      categories: ['ساعات', 'عطور', 'نظارات', 'إكسسوارات'],
-      products: [
-        {
-          id: 'p1',
-          name: 'ساعة جوكر كرونوغراف سوداء',
-          category: 'ساعات',
-          price: 1250,
-          stock: 15,
-          description: 'تصميم معدني مطفي باللون الأسود مع مقاومة للرذاذ وحركة دقيقة.',
-          images: [svgPlaceholder('WATCH 01'), svgPlaceholder('WATCH 02')]
-        },
-        {
-          id: 'p2',
-          name: 'عطر نوير إنتنس 100 مل',
-          category: 'عطور',
-          price: 890,
-          stock: 20,
-          description: 'تركيبة خشبية شرقية بلمسة جلدية داكنة وثبات طويل.',
-          images: [svgPlaceholder('PERFUME 01'), svgPlaceholder('PERFUME 02')]
-        },
-        {
-          id: 'p3',
-          name: 'نظارة شمس إطار حاد',
-          category: 'نظارات',
-          price: 650,
-          stock: 18,
-          description: 'عدسات داكنة بحماية UV400 وإطار خفيف للاستخدام اليومي.',
-          images: [svgPlaceholder('GLASSES 01')]
-        },
-        {
-          id: 'p4',
-          name: 'سوار ستانلس أسود مطفي',
-          category: 'إكسسوارات',
-          price: 420,
-          stock: 25,
-          description: 'إكسسوار رجالي عملي بإغلاق محكم يسهل تنسيقه مع الساعة.',
-          images: [svgPlaceholder('ACCESSORY 01')]
-        }
-      ],
-      cart: [],
-      favorites: [],
-      appliedPromo: '',
-      adminTab: 'products',
-      route: { page: 'home', param: null }
-    };
+        <button class="cat-box" onclick="selectCategory('عطور'); scrollToProducts();">
+          <div class="cat-box-info">
+            <h3>عطور</h3>
+            <span id="count-عطور">0 منتجات</span>
+          </div>
+          <div class="cat-arrow">←</div>
+        </button>
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
-        const parsed = JSON.parse(raw);
-        return {
-          ...structuredClone(defaultState),
-          ...parsed,
-          promoCodes: Array.isArray(parsed.promoCodes) ? parsed.promoCodes : defaultState.promoCodes,
-          categories: Array.isArray(parsed.categories) ? parsed.categories : defaultState.categories,
-          products: Array.isArray(parsed.products) ? parsed.products : defaultState.products,
-          cart: Array.isArray(parsed.cart) ? parsed.cart : [],
-          favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
-          route: parsed.route || { page: 'home', param: null }
-        };
-      } catch {
-        return structuredClone(defaultState);
-      }
-    }
-
-    let state = loadState();
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      updateBadges();
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    function formatPrice(num) {
-      return Number(num || 0).toLocaleString('ar-EG') + ' ج.م';
-    }
-
-    function updateBadges() {
-      const cartTotalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('cartCount').textContent = cartTotalQty;
-      document.getElementById('favCount').textContent = state.favorites.length;
-
-      const unlockBtn = document.getElementById('ownerUnlockBtn');
-      const panelBtn = document.getElementById('ownerPanelBtn');
-      if (state.isOwnerUnlocked) {
-        unlockBtn.textContent = 'قفل وضع الإدارة';
-        panelBtn.style.display = 'block';
-      } else {
-        unlockBtn.textContent = 'دخول الإدارة';
-        panelBtn.style.display = 'none';
-      }
-    }
-
-    function toggleDrawer(open) {
-      document.getElementById('drawer').classList.toggle('open', open);
-      document.getElementById('drawerBackdrop').classList.toggle('open', open);
-    }
-
-    function openAdminModal() {
-      if (state.isOwnerUnlocked) {
-        state.isOwnerUnlocked = false;
-        if (state.route.page === 'admin') state.route = { page: 'home', param: null };
-        saveState();
-        toggleDrawer(false);
-        render();
-        showToast('تم إخفاء وضع الإدارة');
-        return;
-      }
-      toggleDrawer(false);
-      document.getElementById('adminPassInput').value = '';
-      document.getElementById('adminModal').classList.add('open');
-      document.getElementById('adminPassInput').focus();
-    }
-
-    function closeAdminModal() {
-      document.getElementById('adminModal').classList.remove('open');
-    }
-
-    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const entered = document.getElementById('adminPassInput').value.trim();
-      if (entered === state.pin) {
-        state.isOwnerUnlocked = true;
-        saveState();
-        closeAdminModal();
-        navigate('admin');
-        showToast('تم فتح لوحة الإدارة');
-      } else {
-        showToast('ال
-    
+        
